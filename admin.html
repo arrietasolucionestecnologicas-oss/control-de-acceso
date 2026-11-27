@@ -59,7 +59,7 @@
       <div id="filas"></div>
 
       <hr class="separador-panel">
-      <p class="titulo-panel">Aviso: del 25 al fin de mes, repetido cada… · El día 1 suspende solo</p>
+      <p class="titulo-panel">Aviso repetido cada… · JLB: avisa desde el 25 y corta el 1 · M&A: avisa del 1 al 6 y corta el 7</p>
       <div class="fila">
         <span class="nombre">Repetir cada</span>
         <div style="display:flex;align-items:center;gap:.4rem">
@@ -78,10 +78,10 @@
 <script>
   var CONTROL_ACCESO_URL = 'https://script.google.com/macros/s/AKfycby4K-qxW87hfd9Fy1wKHeyF8bic_Qo8clKfJ-ZuPg9zElNuc7XOe8qTgW8sUmJ9mnKjDA/exec';
   var TOKEN_KEY = 'jlb_admin_token';
-  var NOMBRES = { GLOBAL: 'TODO (interruptor general)', PRODUCCION: 'Producción (JLB)', PRUEBAS: 'App de Campo (JLB)', ALMACEN: 'Almacén (JLB)', MYA_PRUEBAS: 'App Pruebas (M&A)', AVISO_PAGO: '⚠️ Cobro automático (JLB)', AVISO_PAGO_MYA: '⚠️ Cobro automático (M&A)' };
-  var ORDEN = ['GLOBAL', 'PRODUCCION', 'PRUEBAS', 'ALMACEN', 'MYA_PRUEBAS', 'AVISO_PAGO', 'AVISO_PAGO_MYA'];
+  var NOMBRES = { GLOBAL: 'TODO (interruptor general)', PRODUCCION: 'Producción (JLB)', PRUEBAS: 'App de Campo (JLB)', ALMACEN: 'Almacén (JLB)', MYA_PRUEBAS: 'App Pruebas (M&A)', AVISO_PAGO: '⚠️ Cobro automático (JLB)', COBRO_MENSUAL_MYA: '🔁 M&A: cobro mensual', AVISO_PAGO_MYA: '⚠️ M&A: pago pendiente del mes (vence el 6)' };
+  var ORDEN = ['GLOBAL', 'PRODUCCION', 'PRUEBAS', 'ALMACEN', 'MYA_PRUEBAS', 'AVISO_PAGO', 'COBRO_MENSUAL_MYA', 'AVISO_PAGO_MYA'];
 
-  function esAviso(appId) { return appId === 'AVISO_PAGO' || appId === 'AVISO_PAGO_MYA'; }
+  function esAviso(appId) { return appId === 'AVISO_PAGO' || appId === 'AVISO_PAGO_MYA' || appId === 'COBRO_MENSUAL_MYA'; }
 
   function getToken() {
     try { return sessionStorage.getItem(TOKEN_KEY); } catch (e) { return null; }
