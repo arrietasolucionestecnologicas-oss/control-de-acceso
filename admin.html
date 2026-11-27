@@ -78,10 +78,10 @@
 <script>
   var CONTROL_ACCESO_URL = 'https://script.google.com/macros/s/AKfycby4K-qxW87hfd9Fy1wKHeyF8bic_Qo8clKfJ-ZuPg9zElNuc7XOe8qTgW8sUmJ9mnKjDA/exec';
   var TOKEN_KEY = 'jlb_admin_token';
-  var NOMBRES = { GLOBAL: 'TODO (interruptor general)', PRODUCCION: 'Producción (JLB)', PRUEBAS: 'App de Campo (JLB)', ALMACEN: 'Almacén (JLB)', MYA_PRUEBAS: 'App Pruebas (M&A)', AVISO_PAGO: '⚠️ Cobro automático (JLB)' };
-  var ORDEN = ['GLOBAL', 'PRODUCCION', 'PRUEBAS', 'ALMACEN', 'MYA_PRUEBAS', 'AVISO_PAGO'];
+  var NOMBRES = { GLOBAL: 'TODO (interruptor general)', PRODUCCION: 'Producción (JLB)', PRUEBAS: 'App de Campo (JLB)', ALMACEN: 'Almacén (JLB)', MYA_PRUEBAS: 'App Pruebas (M&A)', AVISO_PAGO: '⚠️ Cobro automático (JLB)', AVISO_PAGO_MYA: '⚠️ Cobro automático (M&A)' };
+  var ORDEN = ['GLOBAL', 'PRODUCCION', 'PRUEBAS', 'ALMACEN', 'MYA_PRUEBAS', 'AVISO_PAGO', 'AVISO_PAGO_MYA'];
 
-  function esAviso(appId) { return appId === 'AVISO_PAGO'; }
+  function esAviso(appId) { return appId === 'AVISO_PAGO' || appId === 'AVISO_PAGO_MYA'; }
 
   function getToken() {
     try { return sessionStorage.getItem(TOKEN_KEY); } catch (e) { return null; }
@@ -248,7 +248,7 @@
           mostrarToast('✗ No se guardó: ' + (NOMBRES[appId] || appId), true);
           return;
         }
-        mostrarToast('✓ ' + (NOMBRES[appId] || appId) + (nuevoValor ? ' activado' : (appId === 'AVISO_PAGO' ? ' apagado' : ' suspendido')), false);
+        mostrarToast('✓ ' + (NOMBRES[appId] || appId) + (nuevoValor ? ' activado' : (esAviso(appId) ? ' apagado' : ' suspendido')), false);
       })
       .catch(function () {
         btn.disabled = false;
